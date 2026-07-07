@@ -98,15 +98,13 @@ class ProdukController extends Controller
     }
 
     // ===================== EXPORT PDF =====================
-    public function exportPdf()
+    public function cetakPdf()
 {
     $data_produk = Produk::all();
 
-    $pdf = Pdf::loadView('produk.pdf', [
-        'data_produk' => $data_produk
-    ]);
+    $pdf = Pdf::loadView('produk.pdf', compact('data_produk'));
 
-    return $pdf->stream('Laporan-Inventaris-TokoKita.pdf');
+    return $pdf->stream('laporan-produk.pdf');
 }
 
     // ===================== CUSTOMER =====================

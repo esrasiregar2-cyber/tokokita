@@ -18,10 +18,11 @@ use App\Http\Controllers\PeminjamanController;
 */
 
 Route::get('/', function () {
-    return redirect('/buku');
+    return view('welcome');
 });
 
 /*
+|/*
 |--------------------------------------------------------------------------
 | Login & Logout
 |--------------------------------------------------------------------------
@@ -33,8 +34,10 @@ Route::get('/login', [AuthController::class, 'login'])
 Route::post('/login', [AuthController::class, 'authenticate'])
     ->name('authenticate');
 
-Route::post('/logout', [AuthController::class, 'logout'])
-    ->name('logout');
+
+
+
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 /*
 |--------------------------------------------------------------------------

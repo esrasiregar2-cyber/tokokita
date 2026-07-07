@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Dashboard Laravel</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <style>
         body {
             margin: 0;
@@ -14,85 +18,60 @@
             align-items: center;
         }
 
-        .card {
-            background: rgba(255, 255, 255, 0.15);
+        .card-custom {
+            background: rgba(255,255,255,.15);
             backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
             padding: 40px;
             border-radius: 20px;
+            width: 420px;
+            color: white;
             text-align: center;
-            width: 360px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-            color: #fff;
-            animation: fadeIn 1s ease-in-out;
+            box-shadow: 0 10px 30px rgba(0,0,0,.25);
         }
 
-        h1 {
-            margin-bottom: 5px;
-            font-size: 28px;
+        .info{
+            text-align:left;
+            margin-top:20px;
         }
 
-        h2 {
-            margin: 0;
-            font-size: 14px;
-            opacity: 0.8;
+        .footer{
+            margin-top:20px;
+            font-size:13px;
+            opacity:.8;
         }
 
-        .info {
-            margin-top: 25px;
-            text-align: left;
-        }
-
-        .info p {
-            margin: 10px 0;
-            font-size: 15px;
-        }
-
-        .label {
-            font-weight: bold;
-            color: #e0e0e0;
-        }
-
-        .footer {
-            margin-top: 25px;
-            font-size: 12px;
-            opacity: 0.7;
-        }
-
-        /* efek hover */
-        .card:hover {
-            transform: translateY(-5px);
-            transition: 0.3s;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .btn-group{
+            margin-top:30px;
         }
     </style>
 </head>
 <body>
 
-<div class="card">
+<div class="card-custom">
+
     <h1>Selamat Datang 👋</h1>
-    <h2>UNIVERSITAS METHODIST INDONESIA</h2>
+    <h5>UNIVERSITAS METHODIST INDONESIA</h5>
 
     <div class="info">
-        <p><span class="label">Nama:</span> Esra siregar</p>
-        <p><span class="label">NPM:</span> 224520021</p>
-        <p><span class="label">Aplikasi:</span> Laravel 12</p>
+        <p><strong>Nama :</strong> Esra Siregar</p>
+        <p><strong>NPM :</strong> 224520021</p>
+        <p><strong>Aplikasi :</strong> Laravel 12</p>
+    </div>
+
+    <div class="btn-group d-grid gap-2">
+
+        <a href="{{ route('login') }}" class="btn btn-primary">
+            Login
+        </a>
+
+       
+
     </div>
 
     <div class="footer">
         © 2026 - Tugas Pemrograman Web
     </div>
+
 </div>
 
 </body>

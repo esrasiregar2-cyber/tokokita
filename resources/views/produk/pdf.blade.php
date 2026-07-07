@@ -49,6 +49,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <h2>
@@ -72,25 +73,29 @@
         </thead>
 
         <tbody>
-            @foreach($data_produk as $index => $item)
-                <tr>
-                    <td class="text-center">
-                        {{ $index + 1 }}
-                    </td>
 
-                    <td>
-                        {{ $item->nama_produk }}
-                    </td>
+            @foreach($data_produk as $item)
 
-                    <td class="text-right">
-                        Rp {{ number_format($item->harga, 0, ',', '.') }}
-                    </td>
+            <tr>
+                <td class="text-center">
+                    {{ $loop->iteration }}
+                </td>
 
-                    <td class="text-center">
-                        {{ $item->stok }}
-                    </td>
-                </tr>
+                <td>
+                    {{ $item->nama_produk }}
+                </td>
+
+                <td class="text-right">
+                    Rp {{ number_format($item->harga, 0, ',', '.') }}
+                </td>
+
+                <td class="text-center">
+                    {{ $item->stok }}
+                </td>
+            </tr>
+
             @endforeach
+
         </tbody>
     </table>
 

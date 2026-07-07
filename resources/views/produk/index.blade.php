@@ -13,9 +13,13 @@
         <div class="d-flex gap-2">
 
             {{-- Export PDF --}}
-            <a href="{{ route('produk.export.pdf') }}" class="btn btn-secondary">
-                Export PDF
-            </a>
+@auth
+    @if(Auth::user()->role == 'admin_produk')
+        <a href="{{ route('produk.pdf') }}" class="btn btn-danger">
+            Export PDF
+        </a>
+    @endif
+@endauth
 
             {{-- Tambah Sekarang --}}
             <a href="{{ route('produk.create') }}" class="btn btn-success">
